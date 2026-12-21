@@ -1,8 +1,25 @@
 {
- "name":"finora","private":true,"type":"module","workspaces":["backend","frontend"],
- "scripts":{
-   "dev":"concurrently -k \"npm run dev -w backend\" \"npm run dev -w frontend\"",
-   "build":"npm run build --workspaces"
+ "name": "finora",
+ "private": true,
+ "type": "module",
+ "workspaces": [
+  "backend",
+  "frontend"
+ ],
+ "scripts": {
+  "dev": "concurrently -k \"npm run dev -w backend\" \"npm run dev -w frontend\"",
+  "build": "npm run build --workspaces",
+  "db": "node scripts/local-db.mjs",
+  "migrate": "npm run migrate -w backend",
+  "generate": "npm run generate -w backend",
+  "test": "npm test -w backend"
  },
- "devDependencies":{"concurrently":"^9.2.1","@playwright/test":"^1.58.0"}
+ "devDependencies": {
+  "@playwright/test": "^1.58.0",
+  "concurrently": "^9.2.1",
+  "prettier": "^3.10.3"
+ },
+ "optionalDependencies": {
+  "@embedded-postgres/windows-x64": "^18.7.0-beta.19"
+ }
 }
