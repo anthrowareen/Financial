@@ -10,3 +10,9 @@ api.post("/auth/register",limit,signup)
 api.post("/auth/login",limit,signin)
 api.post("/auth/logout",logout)
 api.get("/auth/me",authenticated,(_req,res)=>res.json(res.locals.user))
+
+import * as records from "../controllers/transactions.js"
+api.use("/transactions",authenticated)
+api.route("/transactions").get(records.list).post(records.create)
+api.route("/transactions/:id").get(records.get).put(records.update).delete(records.remove)
+api.get("/dashboard/summary",authenticated,records.summary)
