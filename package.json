@@ -1,27 +1,31 @@
 {
- "name": "finora",
- "private": true,
- "type": "module",
- "workspaces": [
-  "backend",
-  "frontend"
- ],
- "scripts": {
-  "dev": "concurrently -k \"npm run dev -w backend\" \"npm run dev -w frontend\"",
-  "build": "npm run build --workspaces",
-  "db": "node scripts/local-db.mjs",
-  "migrate": "npm run migrate -w backend",
-  "generate": "npm run generate -w backend",
-  "test": "npm test -w backend",
-  "e2e": "playwright test",
-  "lint": "npm run lint -w frontend"
- },
- "devDependencies": {
-  "@playwright/test": "^1.58.0",
-  "concurrently": "^9.2.1",
-  "prettier": "^3.10.3"
- },
- "optionalDependencies": {
-  "@embedded-postgres/windows-x64": "^18.7.0-beta.19"
- }
+  "name": "finora",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "backend",
+    "frontend"
+  ],
+  "scripts": {
+    "dev": "concurrently -k \"npm run dev -w backend\" \"npm run dev -w frontend\"",
+    "build": "npm run build --workspaces",
+    "db": "node scripts/local-db.mjs",
+    "migrate": "npm run migrate -w backend",
+    "generate": "npm run generate -w backend",
+    "test": "npm test -w backend",
+    "e2e": "playwright test",
+    "lint": "npm run lint -w frontend",
+    "local": "concurrently -k \"npm run db\" \"node scripts/wait-for-db.mjs && npm run generate && npm run migrate && npm run dev\""
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.58.0",
+    "concurrently": "^9.2.1",
+    "prettier": "^3.10.3"
+  },
+  "optionalDependencies": {
+    "@embedded-postgres/windows-x64": "^18.7.0-beta.19"
+  },
+  "overrides": {
+    "effect": "3.22.6"
+  }
 }

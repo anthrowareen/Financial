@@ -13,7 +13,8 @@
     "allowImportingTsExtensions": true,
     "verbatimModuleSyntax": true,
     "moduleDetection": "force",
-    "noEmit": true, "strict": true,
+    "noEmit": true,
+    "strict": true,
     "jsx": "react-jsx",
 
     /* Linting */
@@ -24,4 +25,3 @@
   },
   "include": ["src"]
 }
-
