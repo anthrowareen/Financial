@@ -12,7 +12,9 @@
   "db": "node scripts/local-db.mjs",
   "migrate": "npm run migrate -w backend",
   "generate": "npm run generate -w backend",
-  "test": "npm test -w backend"
+  "test": "npm test -w backend",
+  "e2e": "playwright test",
+  "lint": "npm run lint -w frontend"
  },
  "devDependencies": {
   "@playwright/test": "^1.58.0",

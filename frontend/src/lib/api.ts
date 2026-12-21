@@ -1,12 +1,25 @@
-import type {User,Entry,Summary} from "./model"
-const user:User={name:"Sokha",email:"sample@example.test",id:"1"}
-const entry:Entry={id:"1",amount:"1500.00",type:"EXPENSE",currency:"KHR",date:"2026-12-21",category:"Coffee",description:null}
-const totals={income:"2000.00",expenses:"1500.00",balance:"500.00",today:"1500.00"}
-const summary:Summary={day:entry.date,USD:totals,KHR:totals,recent:[entry]}
-let signed=false
-export async function api<T>(path:string,_method="GET",_body?:unknown):Promise<T>{
- if(path==="/auth/login")signed=true
- if(path==="/auth/logout")signed=false
- if(path==="/auth/me"&&!signed)throw Error("Please sign in.")
- return (path.startsWith("/dashboard")?summary:path.startsWith("/transactions/")?entry:path.startsWith("/transactions")?[entry]:user) as T
+export class ApiError extends Error {
+ status:number
+ constructor(status:number,message:string){super(message);this.status=status}
+}
+
+export async function api<T>(path:string,method="GET",body?:unknown):Promise<T>{
+ let response:Response
+ try{
+ response=await fetch("/api"+path,{
+ method,credentials:"same-origin",
+ headers:method==="GET"?{}:{"Content-Type":"application/json","X-Finora":"1"},
+ body:body===undefined?undefined:JSON.stringify(body)
+ })
+ }catch{
+ throw new ApiError(0,"Unable to reach Finora. Check your connection and try again.")
+ }
+ if(response.status===204)return undefined as T
+ const data=await response.json().catch(()=>null)
+ if(!response.ok){
+ if(response.status===401&&!path.startsWith("/auth/"))window.dispatchEvent(new Event("finora:expired"))
+ throw new ApiError(response.status,data?.error||"Finora is unavailable. Please try again.")
+ }
+ if(data===null)throw new ApiError(502,"Unexpected server response. Please try again.")
+ return data
 }
