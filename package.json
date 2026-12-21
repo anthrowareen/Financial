@@ -1,0 +1,8 @@
+{
+ "name":"finora","private":true,"type":"module","workspaces":["backend","frontend"],
+ "scripts":{
+   "dev":"concurrently -k \"npm run dev -w backend\" \"npm run dev -w frontend\"",
+   "build":"npm run build --workspaces"
+ },
+ "devDependencies":{"concurrently":"^9.2.1","@playwright/test":"^1.58.0"}
+}
